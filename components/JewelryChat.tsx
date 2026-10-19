@@ -164,7 +164,8 @@ const chatCopy = {
       "Has realizado demasiadas búsquedas en poco tiempo. Espera unos minutos antes de volver a intentarlo.",
     serviceBusyError: "El servicio está temporalmente ocupado. Inténtalo de nuevo más tarde.",
     genericRequestError: "No he podido generar recomendaciones.",
-    forWhom: "¿Para quién es?",
+    forWhom: "¿Para quién buscas la joya?",
+    guidedDuration: "Tardarás menos de 1 minuto",
     jewelryType: "¿Qué tipo de joya buscas?",
     pieceDetails: "Detalles de la pieza",
     pieceDetailsHint: "Puedes elegir hasta 2 opciones o seleccionar “No tengo preferencia”.",
@@ -277,7 +278,8 @@ const chatCopy = {
       "Você fez muitas buscas em pouco tempo. Aguarde alguns minutos antes de tentar novamente.",
     serviceBusyError: "O serviço está temporariamente ocupado. Tente novamente mais tarde.",
     genericRequestError: "Não consegui gerar recomendações.",
-    forWhom: "Para quem é?",
+    forWhom: "Para quem você busca a joia?",
+    guidedDuration: "Leva menos de 1 minuto",
     jewelryType: "Que tipo de joia você procura?",
     pieceDetails: "Detalhes da peça",
     pieceDetailsHint: "Você pode escolher até 2 opções ou selecionar “Sem preferência”.",
@@ -384,7 +386,8 @@ const chatCopy = {
       "You've made too many searches in a short time. Please wait a few minutes before trying again.",
     serviceBusyError: "The service is temporarily busy. Please try again later.",
     genericRequestError: "I could not generate recommendations.",
-    forWhom: "Who is it for?",
+    forWhom: "Who are you buying jewelry for?",
+    guidedDuration: "It takes less than a minute",
     jewelryType: "What type of jewelry are you looking for?",
     pieceDetails: "Piece details",
     pieceDetailsHint: "You can choose up to 2 options or select “No preference”.",
@@ -1467,7 +1470,7 @@ function GuidedAdvisorForm({
 
   return (
     <form ref={activeStepRef} onSubmit={onSubmit} className="min-w-0">
-      <div className="mb-7">
+      <div className={stepKey === "recipient" ? "mb-5" : "mb-7"}>
         <p className="flex flex-wrap items-center gap-2 text-sm font-semibold text-[#6f5530]">{copy.step} {safeStep + 1} {copy.of} {totalSteps}{safeStep === lastStep ? <span className="rounded-full border border-[#e8cc91] bg-[#fff3d8] px-2.5 py-0.5 text-xs font-semibold text-[#795417]">{copy.optional}</span> : null}</p>
         <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[#eee2cb]" role="progressbar" aria-label={`${copy.step} ${safeStep + 1} ${copy.of} ${totalSteps}`} aria-valuemin={1} aria-valuemax={totalSteps} aria-valuenow={safeStep + 1}>
           <div className="h-full rounded-full bg-[#b97a05] transition-[width] duration-200 motion-reduce:transition-none" style={{ width: `${((safeStep + 1) / totalSteps) * 100}%` }} />
@@ -1475,7 +1478,7 @@ function GuidedAdvisorForm({
       </div>
 
       <div key={safeStep} className={`guided-step ${safeStep === lastStep ? "rounded-2xl border border-[#e8cc91] bg-[#fff8e8] p-4 sm:p-5" : ""}`}>
-        {stepKey === "recipient" ? <OptionGroup title={stepTitle}>{recipients.map((option) => <SelectableOption key={option.label} label={option.label} icon={option.icon} accentClassName={option.accentClassName} selectedIconClassName="text-[#9a6b08]" selected={preferences.recipient === option.label} onClick={() => selectAndAdvance("recipient", option.label, preferences.recipient === option.label)} />)}</OptionGroup> : null}
+        {stepKey === "recipient" ? <OptionGroup title={stepTitle} hint={copy.guidedDuration}>{recipients.map((option) => <SelectableOption key={option.label} label={option.label} icon={option.icon} accentClassName={option.accentClassName} selectedIconClassName="text-[#9a6b08]" selected={preferences.recipient === option.label} onClick={() => selectAndAdvance("recipient", option.label, preferences.recipient === option.label)} />)}</OptionGroup> : null}
         {stepKey === "jewelryType" ? <OptionGroup title={stepTitle} layout="jewelry-grid">{jewelryTypes.map((option) => <VisualOptionCard key={option.value} label={option.label} icon={option.icon} selected={preferences.jewelryType === option.value} onClick={() => selectAndAdvance("jewelryType", option.value, preferences.jewelryType === option.value)} />)}</OptionGroup> : null}
         {stepKey === "pieceDetails" ? <OptionGroup title={stepTitle} hint={copy.pieceDetailsHint} layout="jewelry-grid">{pieceDetails.map((option) => <VisualOptionCard key={option.value} label={option.label} icon={option.icon} selected={preferences.pieceDetails?.includes(option.value) ?? false} onClick={() => onPieceDetails(option.value)} />)}</OptionGroup> : null}
         {stepKey === "occasion" ? <OptionGroup title={stepTitle}>{occasions.map((option) => <SelectableOption key={option.label} label={option.label} icon={option.icon} accentClassName={option.accentClassName} selected={preferences.occasion === option.label} onClick={() => selectAndAdvance("occasion", option.label, preferences.occasion === option.label)} />)}</OptionGroup> : null}
@@ -2364,7 +2367,7 @@ function RecommendationCard({
         <a
           href={amazonUrl}
           target="_blank"
-          rel="noopener noreferrer sponsored"
+          rel="nofollow sponsored noopener noreferrer"
           onClick={() => {
             try {
               trackGAEvent("affiliate_click", { provider: amazonProvider.id, searchQuery, recommendationTitle: recommendation.genericName, locale });

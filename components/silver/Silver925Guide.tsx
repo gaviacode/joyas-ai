@@ -1,10 +1,13 @@
 import Link from "next/link";
 import AiAdvisorCta from "@/components/AiAdvisorCta";
+import AmazonShoppingOptions from "@/components/AmazonShoppingOptions";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import type { LanguageLink } from "@/components/LanguageSwitcher";
 import SiteHeader from "@/components/SiteHeader";
+import { guides } from "@/lib/site-content";
 
 const pageUrl = "https://joyas.ai/guias/plata-925";
+const guideArticle = guides.find((guide) => guide.slug === "plata-925");
 
 const faqs = [
   {
@@ -209,6 +212,8 @@ export default function Silver925Guide({ languageLinks }: { languageLinks?: Lang
             En la practica, el usuario ve que la joya se oscurece. La causa y la facilidad de limpieza dependen de la composicion, acabado, exposicion y cuidados de la pieza concreta.
           </p>
         </Section>
+
+        {guideArticle ? <AmazonShoppingOptions article={guideArticle} locale="es" /> : null}
 
         <Section title="¿Se puede mojar la plata 925?">
           <p>

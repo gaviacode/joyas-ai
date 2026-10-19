@@ -1,8 +1,10 @@
 import Link from "next/link";
 import AiAdvisorCta from "@/components/AiAdvisorCta";
+import AmazonShoppingOptions from "@/components/AmazonShoppingOptions";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import type { LanguageLink } from "@/components/LanguageSwitcher";
 import SiteHeader from "@/components/SiteHeader";
+import { getAmazonShoppingInsertIndex } from "@/lib/affiliate/guide-recommendations";
 import { editorialDetails, getOpenGraphImagePath } from "@/lib/editorial";
 import type { ArticleData, LinkItem, RichParagraph } from "@/lib/site-content";
 import { absoluteUrl, PUBLIC_CONTACT_EMAIL, SITE_NAME } from "@/lib/site-config";
@@ -44,6 +46,7 @@ export default function ArticlePage({ article, parent, breadcrumbItems, language
     faqTitle: structuredData?.faqTitle,
   }, article);
   const editorial = editorialDetails[locale];
+  const amazonShoppingInsertIndex = showGuideAdvisorCta ? getAmazonShoppingInsertIndex(article) : null;
 
   return (
     <main className="min-h-screen bg-[#fffaf1] text-[#1f1a17]">
@@ -175,10 +178,12 @@ export default function ArticlePage({ article, parent, breadcrumbItems, language
                   <AiAdvisorCta variant="compact" locale={locale} context={getArticleAdvisorContext(article, parent.href)} />
                 </div>
               ) : null}
+              {showGuideAdvisorCta && index === amazonShoppingInsertIndex ? (
+                <AmazonShoppingOptions article={article} locale={locale} />
+              ) : null}
             </div>
           ))}
         </div>
-
         {relatedLinks.length > 0 ? (
         <section className="mt-8 rounded-3xl border border-[#ead8b3] bg-white p-6 shadow-sm sm:p-8">
           <h2 className="text-2xl font-semibold tracking-[-0.03em]">

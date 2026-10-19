@@ -146,6 +146,7 @@ const guideModificationDates: Partial<Record<string, string>> = {
   "oro-14k-18k-24k": "2026-10-06",
   "como-saber-si-una-joya-es-de-oro": "2026-10-06",
   "plata-925": "2026-10-06",
+  "pulseras-nombres-hijos": "2026-10-16",
 };
 
 export const jewelryCategories: ArticleData[] = [

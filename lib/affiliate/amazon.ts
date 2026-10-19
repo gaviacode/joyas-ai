@@ -9,17 +9,14 @@ const amazonDomains: Record<Locale, string> = {
 
 export function buildAmazonSearchUrl(query: string, locale: Locale = "es") {
   const searchQuery = query.trim();
-  if (!searchQuery) {
+  const affiliateTag = process.env.NEXT_PUBLIC_AMAZON_AFFILIATE_TAG?.trim();
+  if (!searchQuery || !affiliateTag) {
     return undefined;
   }
 
   const url = new URL("/s", amazonDomains[locale]);
   url.searchParams.set("k", searchQuery);
-
-  const affiliateTag = process.env.NEXT_PUBLIC_AMAZON_AFFILIATE_TAG?.trim();
-  if (affiliateTag) {
-    url.searchParams.set("tag", affiliateTag);
-  }
+  url.searchParams.set("tag", affiliateTag);
 
   return url.toString();
 }

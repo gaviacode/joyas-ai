@@ -1,11 +1,14 @@
 import Link from "next/link";
 import AiAdvisorCta from "@/components/AiAdvisorCta";
+import AmazonShoppingOptions from "@/components/AmazonShoppingOptions";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import type { LanguageLink } from "@/components/LanguageSwitcher";
 import SiteHeader from "@/components/SiteHeader";
 import { FaqSection, GoldCta, Section } from "@/components/gold/GoldKaratGuide";
+import { guides } from "@/lib/site-content";
 
 const pageUrl = "https://joyas.ai/guias/como-saber-si-una-joya-es-de-oro";
+const guideArticle = guides.find((guide) => guide.slug === "como-saber-si-una-joya-es-de-oro");
 
 const faqs = [
   {
@@ -181,6 +184,8 @@ export default function GoldIdentificationGuide({ languageLinks }: { languageLin
             Una pieza chapada puede parecer oro externamente, sobre todo cuando esta nueva. Desgaste en zonas de roce puede aportar pistas, pero no es un metodo visual infalible.
           </p>
         </Section>
+
+        {guideArticle ? <AmazonShoppingOptions article={guideArticle} locale="es" /> : null}
 
         <Section title="Cómo saber si un anillo es de oro">
           <p>

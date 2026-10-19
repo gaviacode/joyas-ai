@@ -1,11 +1,14 @@
 import Link from "next/link";
 import Script from "next/script";
 import AiAdvisorCta from "@/components/AiAdvisorCta";
+import AmazonShoppingOptions from "@/components/AmazonShoppingOptions";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import type { LanguageLink } from "@/components/LanguageSwitcher";
 import SiteHeader from "@/components/SiteHeader";
+import { guides } from "@/lib/site-content";
 
 const pageUrl = "https://joyas.ai/guias/oro-14k-18k-24k";
+const guideArticle = guides.find((guide) => guide.slug === "oro-14k-18k-24k");
 
 const faqs = [
   {
@@ -177,6 +180,8 @@ export default function GoldKaratGuide({ languageLinks }: { languageLinks?: Lang
             En uso diario, la elección puede depender de si priorizas más contenido de oro, una pieza concreta, presupuesto o mantenimiento. Ninguna opción es mejor universalmente.
           </p>
         </Section>
+
+        {guideArticle ? <AmazonShoppingOptions article={guideArticle} locale="es" /> : null}
 
         <Section title="Oro 18k o 24k: ¿cuál conviene más en joyería?">
           <p>
