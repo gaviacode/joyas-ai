@@ -1,47 +1,43 @@
 import type { Locale } from "@/lib/i18n";
 
-export const EDITORIAL_REVIEW_DATE = "2026-08-17";
+export const EDITORIAL_REVIEW_DATE = "2026-10-20";
 
 export const editorialDetails: Record<
   Locale,
   {
     authorName: string;
     title: string;
-    reviewedBy: string;
-    reviewDateLabel: string;
+    updatedLabel: string;
     methodologyLabel: string;
     methodology: string;
     aboutPath: string;
   }
 > = {
   es: {
-    authorName: "Equipo editorial de Joyas.ai",
+    authorName: "Joyas.ai",
     title: "Sobre este contenido",
-    reviewedBy: "Revisado por el equipo editorial de Joyas.ai",
-    reviewDateLabel: "Ultima revision: 17 de agosto de 2026",
-    methodologyLabel: "Metodologia",
+    updatedLabel: "Última actualización: 20 de octubre de 2026",
+    methodologyLabel: "Nota",
     methodology:
-      "Contenido basado en criterios de compra, materiales, uso real y revision de fichas de producto. No sustituye comprobaciones del vendedor o de un profesional cuando el valor de la pieza sea relevante.",
+      "Esta guía es informativa. Confirma composición, medidas, precio, disponibilidad, garantía y condiciones de compra con el vendedor antes de decidir.",
     aboutPath: "/sobre-joyas-ai",
   },
   "pt-BR": {
-    authorName: "Equipe editorial da Joyas.ai",
+    authorName: "Joyas.ai",
     title: "Sobre este conteúdo",
-    reviewedBy: "Revisado pela equipe editorial da Joyas.ai",
-    reviewDateLabel: "Ultima revisao: 17 de agosto de 2026",
-    methodologyLabel: "Metodologia",
+    updatedLabel: "Última atualização: 20 de outubro de 2026",
+    methodologyLabel: "Nota",
     methodology:
-      "Conteudo baseado em criterios de compra, materiais, uso real e revisao de fichas de produto. Nao substitui verificacoes do vendedor ou de um profissional quando o valor da peca for relevante.",
+      "Este guia é informativo. Confirme composição, medidas, preço, disponibilidade, garantia e condições de compra com o vendedor antes de decidir.",
     aboutPath: "/pt-br/sobre-joyas-ai",
   },
   en: {
-    authorName: "Joyas.ai editorial team",
+    authorName: "Joyas.ai",
     title: "About this content",
-    reviewedBy: "Reviewed by the Joyas.ai editorial team",
-    reviewDateLabel: "Last reviewed: August 17, 2026",
-    methodologyLabel: "Methodology",
+    updatedLabel: "Last updated: October 20, 2026",
+    methodologyLabel: "Note",
     methodology:
-      "Content is based on buying criteria, materials, real-world use and product specification checks. It does not replace seller verification or professional assessment when the piece has meaningful value.",
+      "This guide is informational. Confirm composition, measurements, price, availability, warranty and purchase terms with the seller before deciding.",
     aboutPath: "/en/about-joyas-ai",
   },
 };

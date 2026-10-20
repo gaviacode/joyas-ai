@@ -14,39 +14,39 @@ export type AmazonGuideRecommendation = {
 
 type RecommendationCopy = {
   title: string;
-  ctaLabel: string;
+  ctaLabels: Record<SearchTier, string>;
   disclosure: string;
   tiers: Record<SearchTier, { label: string; featuredLabel?: string }>;
 };
 
 const localizedCopy: Record<Locale, RecommendationCopy> = {
   es: {
-    title: "Tres opciones para comprar en Amazon",
-    ctaLabel: "Ver opciones en Amazon",
+    title: "Opciones para comparar en Amazon",
+    ctaLabels: { budget: "Ver opciones económicas", value: "Ver opciones calidad/precio", premium: "Ver opciones premium" },
     disclosure: "Como afiliado de Amazon, podemos obtener una comisión por compras que cumplan los requisitos, sin coste adicional para ti.",
     tiers: {
       budget: { label: "Económica" },
-      value: { label: "Mejor calidad-precio", featuredLabel: "Nuestra elección" },
+      value: { label: "Calidad-precio" },
       premium: { label: "Premium" },
     },
   },
   "pt-BR": {
-    title: "Três opções para comprar na Amazon",
-    ctaLabel: "Ver opções na Amazon",
+    title: "Opções para comparar na Amazon",
+    ctaLabels: { budget: "Ver opções económicas", value: "Ver opções custo-benefício", premium: "Ver opções premium" },
     disclosure: "Como associado da Amazon, podemos receber uma comissão por compras qualificadas, sem custo adicional para você.",
     tiers: {
       budget: { label: "Econômica" },
-      value: { label: "Melhor relação qualidade-preço", featuredLabel: "Nossa escolha" },
+      value: { label: "Custo-benefício" },
       premium: { label: "Premium" },
     },
   },
   en: {
-    title: "Three options to shop on Amazon",
-    ctaLabel: "View options on Amazon",
+    title: "Options to compare on Amazon",
+    ctaLabels: { budget: "View budget options", value: "View value options", premium: "View premium options" },
     disclosure: "As an Amazon Associate, we may earn from qualifying purchases at no extra cost to you.",
     tiers: {
       budget: { label: "Budget" },
-      value: { label: "Best value", featuredLabel: "Our pick" },
+      value: { label: "Value" },
       premium: { label: "Premium" },
     },
   },
@@ -54,7 +54,7 @@ const localizedCopy: Record<Locale, RecommendationCopy> = {
 
 export function getAmazonGuideRecommendations(article: ArticleData, locale: Locale): {
   title: string;
-  ctaLabel: string;
+  ctaLabels: Record<SearchTier, string>;
   disclosure: string;
   recommendations: AmazonGuideRecommendation[];
 } {
@@ -63,7 +63,7 @@ export function getAmazonGuideRecommendations(article: ArticleData, locale: Loca
 
   return {
     title: copy.title,
-    ctaLabel: copy.ctaLabel,
+    ctaLabels: copy.ctaLabels,
     disclosure: copy.disclosure,
     recommendations: (["budget", "value", "premium"] as const).map((key) => ({
       key,

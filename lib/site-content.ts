@@ -26,6 +26,24 @@ export type ArticleSection = {
   subsections?: ArticleSubsection[];
 };
 
+export type ArticleFaq = {
+  question: string;
+  answer: string;
+};
+
+export type QuickSummary = {
+  title: string;
+  items: string[];
+};
+
+export type DecisionCards = {
+  title: string;
+  items: Array<{
+    title: string;
+    description: string;
+  }>;
+};
+
 export type ArticleData = {
   slug: string;
   originalSlug?: string;
@@ -40,6 +58,9 @@ export type ArticleData = {
   intro: string;
   sections: ArticleSection[];
   related: LinkItem[];
+  quickSummary?: QuickSummary;
+  decisionCards?: DecisionCards;
+  faqs?: ArticleFaq[];
   advisorCta?: {
     title: string;
     description: string;
@@ -147,6 +168,27 @@ const guideModificationDates: Partial<Record<string, string>> = {
   "como-saber-si-una-joya-es-de-oro": "2026-10-06",
   "plata-925": "2026-10-06",
   "pulseras-nombres-hijos": "2026-10-16",
+  "oro-vermeil": "2026-10-20",
+  "oro-laminado-chapado-bano": "2026-10-20",
+  "oro-blanco": "2026-10-20",
+  "oro-rosa": "2026-10-20",
+  "platino": "2026-10-20",
+  "combinar-joyas-oro-plata": "2026-10-20",
+  "cadenas-oro-mujer": "2026-10-20",
+  "cadenas-plata-mujer": "2026-10-20",
+  "pulseras-oro-mujer": "2026-10-20",
+  "pendientes-hipoalergenicos": "2026-10-20",
+  "collar-con-inicial": "2026-10-20",
+  "pulseras-plata-mujer": "2026-10-20",
+  "anillos-plata-mujer": "2026-10-20",
+  "pendientes-oro-18k": "2026-10-20",
+  "gargantillas-oro": "2026-10-20",
+  "aros-plata-mujer": "2026-10-20",
+  "aros-oro-mujer": "2026-10-20",
+  "cadena-fina-oro": "2026-10-20",
+  "brazalete-oro-mujer": "2026-10-20",
+  "pulsera-con-nombre": "2026-10-20",
+  "pulsera-grabada-mujer": "2026-10-20",
 };
 
 export const jewelryCategories: ArticleData[] = [

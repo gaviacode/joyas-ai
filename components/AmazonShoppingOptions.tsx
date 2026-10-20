@@ -39,7 +39,7 @@ export default function AmazonShoppingOptions({ article, locale }: { article: Ar
                   rel="nofollow sponsored noopener noreferrer"
                   className="mt-auto inline-flex min-h-11 w-fit items-center justify-center rounded-xl border border-[#e0a33f] bg-[#ffca55] px-4 py-2.5 text-sm font-semibold text-[#21170a] transition-colors hover:bg-[#f3a847] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b97a05] focus-visible:ring-offset-2"
                 >
-                  {options.ctaLabel} <span aria-hidden="true" className="ml-1.5">→</span>
+                  {options.ctaLabels[option.key]} <span aria-hidden="true" className="ml-1.5">→</span>
                 </a>
               ) : null}
             </article>

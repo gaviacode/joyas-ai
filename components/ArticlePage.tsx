@@ -2,6 +2,8 @@ import Link from "next/link";
 import AiAdvisorCta from "@/components/AiAdvisorCta";
 import AmazonShoppingOptions from "@/components/AmazonShoppingOptions";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import DecisionCards from "@/components/DecisionCards";
+import QuickSummary from "@/components/QuickSummary";
 import type { LanguageLink } from "@/components/LanguageSwitcher";
 import SiteHeader from "@/components/SiteHeader";
 import { getAmazonShoppingInsertIndex } from "@/lib/affiliate/guide-recommendations";
@@ -42,7 +44,7 @@ export default function ArticlePage({ article, parent, breadcrumbItems, language
     id: structuredData?.id ?? `${locale === "pt-BR" ? "pt-br" : locale}-${article.originalSlug ?? article.slug}-structured-data`,
     canonicalPath,
     breadcrumbs: structuredData?.breadcrumbs ?? breadcrumbs,
-    faqs: structuredData?.faqs,
+    faqs: structuredData?.faqs ?? article.faqs,
     faqTitle: structuredData?.faqTitle,
   }, article);
   const editorial = editorialDetails[locale];
@@ -72,6 +74,8 @@ export default function ArticlePage({ article, parent, breadcrumbItems, language
           </h1>
           <p className="mt-6 text-lg leading-8 text-[#63584c]">{article.intro}</p>
         </header>
+
+        {article.quickSummary ? <QuickSummary summary={article.quickSummary} /> : null}
 
         <div className="mt-10 grid gap-5">
           {article.sections.map((section, index) => (
@@ -203,6 +207,8 @@ export default function ArticlePage({ article, parent, breadcrumbItems, language
         </section>
         ) : null}
 
+        {article.decisionCards ? <DecisionCards decisionCards={article.decisionCards} /> : null}
+
         <div className="mt-8">
           <AiAdvisorCta
             title={article.advisorCta?.title}
@@ -212,13 +218,13 @@ export default function ArticlePage({ article, parent, breadcrumbItems, language
           />
         </div>
 
-        {structuredData?.faqs?.length ? (
+        {(structuredData?.faqs ?? article.faqs)?.length ? (
           <section className="mt-8 rounded-3xl border border-[#ead8b3] bg-white p-6 shadow-sm sm:p-8">
             <h2 className="text-2xl font-semibold tracking-[-0.03em]">
-              {structuredData.faqTitle ?? localizeText("Preguntas frecuentes", locale)}
+              {structuredData?.faqTitle ?? localizeText("Preguntas frecuentes", locale)}
             </h2>
             <div className="mt-5 grid gap-4">
-              {structuredData.faqs.map((faq) => (
+              {(structuredData?.faqs ?? article.faqs ?? []).map((faq) => (
                 <article key={faq.question} className="rounded-2xl border border-[#ead8b3] bg-[#fffdf8] p-4">
                   <h3 className="text-lg font-semibold tracking-[-0.02em] text-[#17120b]">{faq.question}</h3>
                   <p className="mt-2 leading-7 text-[#625746]">{faq.answer}</p>
@@ -239,7 +245,7 @@ function EditorialNote({ editorial }: { editorial: (typeof editorialDetails)[key
     <aside className="mt-8 rounded-2xl border border-[#ead8b3]/80 bg-white/55 px-4 py-4 text-sm leading-6 text-[#625746] sm:px-5">
       <h2 className="text-base font-semibold tracking-[-0.01em] text-[#3a3129]">{editorial.title}</h2>
       <p className="mt-2 text-[#6f6256]">
-        {editorial.reviewedBy} <span aria-hidden="true">·</span> {editorial.reviewDateLabel}
+        {editorial.updatedLabel}
       </p>
       <p className="mt-2">
         <span className="font-semibold text-[#3a3129]">{editorial.methodologyLabel}: </span>

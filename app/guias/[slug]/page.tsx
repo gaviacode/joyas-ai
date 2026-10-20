@@ -23,6 +23,7 @@ import {
   guides,
   type ArticleData,
 } from "@/lib/site-content";
+import { applySpanishGuideUpgrade, improvedSpanishGuideSlugs } from "@/lib/spanish-guide-upgrades";
 
 const guidesWithEarlyAdvisorCta = new Set([
   "como-elegir-collar",
@@ -83,6 +84,7 @@ const guidesWithEarlyAdvisorCta = new Set([
   "collares-finos-mujer",
   "cadena-fina-oro",
   "brazalete-oro-mujer",
+  ...improvedSpanishGuideSlugs,
 ]);
 
 type PageProps = {
@@ -283,7 +285,7 @@ export default async function GuidePage({ params }: PageProps) {
   }
 
   const articleCategory = findGuideCategoryForArticle(article);
-  const localizedArticle = optimizeSpanishGuideForSearchConsole(localizeArticle(article, "guias", "es"));
+  const localizedArticle = optimizeSpanishGuideForSearchConsole(applySpanishGuideUpgrade(localizeArticle(article, "guias", "es")));
 
   return (
     <ArticlePage
