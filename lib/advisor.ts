@@ -40,6 +40,8 @@ export type GuidedPreferences = {
   budgetLabel?: string;
   age?: number;
   additionalDetails?: string;
+  /** Editorial context from a guide. It is not information supplied by the user. */
+  sourceContext?: string;
 };
 
 export type RefinementPreferences = {

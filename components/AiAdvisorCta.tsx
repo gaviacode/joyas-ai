@@ -8,15 +8,21 @@ type AiAdvisorCtaProps = {
   locale?: Locale;
   context?: AdvisorContext;
   variant?: "default" | "compact";
+  buttonLabel?: string;
 };
 
 export default function AiAdvisorCta({
-  title = "¿No sabes qué joya elegir?",
-  description = "Cuéntale a nuestro joyero IA para quién es la joya, la ocasión y tu presupuesto, y te ayudará a encontrar una opción adecuada.",
+  title,
+  description,
   locale = "es",
   context,
   variant = "default",
+  buttonLabel,
 }: AiAdvisorCtaProps) {
+  const resolvedTitle = title ?? (variant === "compact" ? "¿Quieres que te ayudemos a elegir una joya?" : "¿No sabes qué joya elegir?");
+  const resolvedDescription = description ?? (variant === "compact"
+    ? "Cuéntanos para quién es, la ocasión y tu presupuesto, y el joyero IA te propondrá opciones."
+    : "Cuéntale a nuestro joyero IA para quién es la joya, la ocasión y tu presupuesto, y te ayudará a encontrar una opción adecuada.");
   const advisorPageHref = getLocalizedInfoPath("joyero-ia", locale);
   const query = new URLSearchParams();
   if (context?.jewelryType) query.set("advisorType", context.jewelryType);
@@ -32,19 +38,21 @@ export default function AiAdvisorCta({
             {localizeText("Joyero IA", locale)}
           </p>
           <h2 className="mt-2 text-xl font-semibold tracking-[-0.03em] text-[#17120b] sm:text-2xl">
-            {localizeText("¿Quieres que te ayudemos a elegir una joya?", locale)}
+            {localizeText(resolvedTitle, locale)}
           </h2>
           <p className="mt-2 leading-7 text-[#625746]">
-            {localizeText("Cuéntanos para quién es, la ocasión y tu presupuesto, y el joyero IA te propondrá opciones.", locale)}
+            {localizeText(resolvedDescription, locale)}
           </p>
         </div>
         <div className="mt-5 flex flex-col gap-3 sm:mt-0 sm:min-w-[13rem]">
           <Link href={advisorHref} className="inline-flex justify-center rounded-xl bg-[#17120b] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#2b241f] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b97a05] focus-visible:ring-offset-2">
-            {localizeText("Describir lo que busco", locale)}
+            {localizeText(buttonLabel ?? "Describir lo que busco", locale)}
           </Link>
-          <Link href={advisorHref} className="inline-flex justify-center rounded-xl border border-[#d7a63c] bg-white px-5 py-3 text-sm font-semibold text-[#8a5d07] transition hover:bg-[#fff5df] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b97a05] focus-visible:ring-offset-2">
-            {localizeText("Guiarme paso a paso", locale)}
-          </Link>
+          {!buttonLabel ? (
+            <Link href={advisorHref} className="inline-flex justify-center rounded-xl border border-[#d7a63c] bg-white px-5 py-3 text-sm font-semibold text-[#8a5d07] transition hover:bg-[#fff5df] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b97a05] focus-visible:ring-offset-2">
+              {localizeText("Guiarme paso a paso", locale)}
+            </Link>
+          ) : null}
         </div>
       </section>
     );
@@ -56,16 +64,16 @@ export default function AiAdvisorCta({
         {localizeText("Joyero IA", locale)}
       </p>
       <h2 className="mt-3 text-2xl font-semibold tracking-[-0.03em] sm:text-3xl">
-        {localizeText(title, locale)}
+        {localizeText(resolvedTitle, locale)}
       </h2>
       <p className="mt-3 max-w-2xl leading-7 text-[#f4e8d2]">
-        {localizeText(description, locale)}
+        {localizeText(resolvedDescription, locale)}
       </p>
       <Link
         href={advisorHref}
         className="mt-6 inline-flex rounded-xl bg-gradient-to-r from-[#b97a05] to-[#d7a63c] px-6 py-3 font-semibold text-white transition hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f0c971]"
       >
-        {localizeText("Preguntar al joyero IA", locale)}
+        {localizeText(buttonLabel ?? "Preguntar al joyero IA", locale)}
       </Link>
     </section>
   );

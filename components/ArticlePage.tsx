@@ -12,6 +12,7 @@ import type { ArticleData, LinkItem, RichParagraph } from "@/lib/site-content";
 import { absoluteUrl, PUBLIC_CONTACT_EMAIL, SITE_NAME } from "@/lib/site-config";
 import { localizeHref, localizeText, type Locale } from "@/lib/i18n";
 import type { AdvisorContext } from "@/lib/advisor";
+import type { GuideAdvisorCtas } from "@/lib/guide-advisor-cta";
 
 type StructuredDataFaq = {
   question: string;
@@ -33,9 +34,10 @@ type ArticlePageProps = {
   languageLinks?: LanguageLink[];
   structuredData?: ArticleStructuredData;
   showGuideAdvisorCta?: boolean;
+  guideAdvisorCtas?: GuideAdvisorCtas;
 };
 
-export default function ArticlePage({ article, parent, breadcrumbItems, languageLinks, structuredData, showGuideAdvisorCta = false }: ArticlePageProps) {
+export default function ArticlePage({ article, parent, breadcrumbItems, languageLinks, structuredData, showGuideAdvisorCta = false, guideAdvisorCtas }: ArticlePageProps) {
   const relatedLinks = article.related.filter((link) => link.href !== "/#joyero-ia");
   const locale = article.locale ?? "es";
   const breadcrumbs = breadcrumbItems ?? [parent, { href: `${parent.href}/${article.slug}`, label: article.title }];
@@ -48,7 +50,12 @@ export default function ArticlePage({ article, parent, breadcrumbItems, language
     faqTitle: structuredData?.faqTitle,
   }, article);
   const editorial = editorialDetails[locale];
-  const amazonShoppingInsertIndex = showGuideAdvisorCta ? getAmazonShoppingInsertIndex(article) : null;
+  const middleAdvisorCtaInsertIndex = guideAdvisorCtas ? getMiddleAdvisorCtaInsertIndex(article) : null;
+  const suggestedAmazonShoppingInsertIndex = showGuideAdvisorCta ? getAmazonShoppingInsertIndex(article) : null;
+  const amazonShoppingInsertIndex = suggestedAmazonShoppingInsertIndex !== null && suggestedAmazonShoppingInsertIndex === middleAdvisorCtaInsertIndex
+    ? Math.min((article.sections.length || 1) - 1, suggestedAmazonShoppingInsertIndex + 1)
+    : suggestedAmazonShoppingInsertIndex;
+  const fallbackAdvisorContext = getArticleAdvisorContext(article, parent.href);
 
   return (
     <main className="min-h-screen bg-[#fffaf1] text-[#1f1a17]">
@@ -179,7 +186,25 @@ export default function ArticlePage({ article, parent, breadcrumbItems, language
               </section>
               {showGuideAdvisorCta && index === 0 ? (
                 <div className="mt-5">
-                  <AiAdvisorCta variant="compact" locale={locale} context={getArticleAdvisorContext(article, parent.href)} />
+                  <AiAdvisorCta
+                    variant="compact"
+                    locale={locale}
+                    title={guideAdvisorCtas?.early.title}
+                    description={guideAdvisorCtas?.early.description}
+                    buttonLabel={guideAdvisorCtas?.early.buttonLabel}
+                    context={guideAdvisorCtas?.early.context ?? fallbackAdvisorContext}
+                  />
+                </div>
+              ) : null}
+              {guideAdvisorCtas && index === middleAdvisorCtaInsertIndex ? (
+                <div className="mt-5">
+                  <AiAdvisorCta
+                    locale={locale}
+                    title={guideAdvisorCtas.middle.title}
+                    description={guideAdvisorCtas.middle.description}
+                    buttonLabel={guideAdvisorCtas.middle.buttonLabel}
+                    context={guideAdvisorCtas.middle.context}
+                  />
                 </div>
               ) : null}
               {showGuideAdvisorCta && index === amazonShoppingInsertIndex ? (
@@ -188,35 +213,7 @@ export default function ArticlePage({ article, parent, breadcrumbItems, language
             </div>
           ))}
         </div>
-        {relatedLinks.length > 0 ? (
-        <section className="mt-8 rounded-3xl border border-[#ead8b3] bg-white p-6 shadow-sm sm:p-8">
-          <h2 className="text-2xl font-semibold tracking-[-0.03em]">
-            {localizeText("También te puede interesar", locale)}
-          </h2>
-          <div className="mt-5 grid gap-3 sm:grid-cols-2">
-            {relatedLinks.slice(0, 4).map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="rounded-2xl border border-[#ead8b3] bg-[#fffdf8] p-4 font-semibold text-[#7a540f] transition hover:-translate-y-0.5 hover:border-[#d7a63c] hover:bg-[#fff5df] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b97a05]"
-              >
-                {link.label}
-              </Link>
-            ))}
-          </div>
-        </section>
-        ) : null}
-
         {article.decisionCards ? <DecisionCards decisionCards={article.decisionCards} /> : null}
-
-        <div className="mt-8">
-          <AiAdvisorCta
-            title={article.advisorCta?.title}
-            description={article.advisorCta?.description}
-            locale={locale}
-            context={getArticleAdvisorContext(article, parent.href)}
-          />
-        </div>
 
         {(structuredData?.faqs ?? article.faqs)?.length ? (
           <section className="mt-8 rounded-3xl border border-[#ead8b3] bg-white p-6 shadow-sm sm:p-8">
@@ -229,6 +226,35 @@ export default function ArticlePage({ article, parent, breadcrumbItems, language
                   <h3 className="text-lg font-semibold tracking-[-0.02em] text-[#17120b]">{faq.question}</h3>
                   <p className="mt-2 leading-7 text-[#625746]">{faq.answer}</p>
                 </article>
+              ))}
+            </div>
+          </section>
+        ) : null}
+
+        <div className="mt-8">
+          <AiAdvisorCta
+            title={guideAdvisorCtas?.final.title ?? article.advisorCta?.title}
+            description={guideAdvisorCtas?.final.description ?? article.advisorCta?.description}
+            buttonLabel={guideAdvisorCtas?.final.buttonLabel}
+            locale={locale}
+            context={guideAdvisorCtas?.final.context ?? fallbackAdvisorContext}
+          />
+        </div>
+
+        {relatedLinks.length > 0 ? (
+          <section className="mt-8 rounded-3xl border border-[#ead8b3] bg-white p-6 shadow-sm sm:p-8">
+            <h2 className="text-2xl font-semibold tracking-[-0.03em]">
+              {localizeText("También te puede interesar", locale)}
+            </h2>
+            <div className="mt-5 grid gap-3 sm:grid-cols-2">
+              {relatedLinks.slice(0, 4).map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className="rounded-2xl border border-[#ead8b3] bg-[#fffdf8] p-4 font-semibold text-[#7a540f] transition hover:-translate-y-0.5 hover:border-[#d7a63c] hover:bg-[#fff5df] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b97a05]"
+                >
+                  {link.label}
+                </Link>
               ))}
             </div>
           </section>
@@ -366,6 +392,10 @@ function getArticleAdvisorContext(article: ArticleData, parentHref: string): Adv
   const topic = /guias|guides/.test(parentHref) ? article.title : undefined;
 
   return jewelryType || occasion || topic ? { jewelryType, occasion, topic } : undefined;
+}
+
+function getMiddleAdvisorCtaInsertIndex(article: ArticleData) {
+  return Math.max(1, Math.floor((article.sections.length - 1) / 2));
 }
 
 function getOccasionContext(slug: string): AdvisorContext["occasion"] | undefined {

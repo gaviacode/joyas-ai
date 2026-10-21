@@ -783,7 +783,8 @@ function hasGuidedContent(preferences: GuidedPreferences) {
       preferences.budgetMin !== undefined ||
       preferences.budgetMax !== undefined ||
       preferences.age !== undefined ||
-      preferences.additionalDetails?.trim()
+      preferences.additionalDetails?.trim() ||
+      preferences.sourceContext?.trim()
   );
 }
 
@@ -794,6 +795,7 @@ function isValidGuidedPreferences(preferences: GuidedPreferences) {
     preferences.occasion,
     preferences.budgetLabel,
     preferences.additionalDetails,
+    preferences.sourceContext,
   ];
 
   const numbersValid =
@@ -855,6 +857,7 @@ function cleanGuidedPreferences(preferences?: GuidedPreferences): GuidedPreferen
     budgetLabel: cleanOptionalString(preferences.budgetLabel),
     age: preferences.age,
     additionalDetails: cleanOptionalString(preferences.additionalDetails),
+    sourceContext: cleanOptionalString(preferences.sourceContext),
   };
 }
 
@@ -885,15 +888,16 @@ function cleanRefinementPreferences(preferences?: RefinementPreferences): Refine
 }
 
 function buildUserPrompt(request: AdvisorRequest) {
+  const { sourceContext, age, ...guidedPreferences } = request.guidedPreferences ?? {};
   const preferenceText =
     request.mode === "direct"
       ? `Modo directo. Descripción del usuario: ${request.directDescription}`
       : `Modo guiado. Preferencias: ${JSON.stringify({
-          ...request.guidedPreferences,
-          pieceDetails: request.guidedPreferences?.pieceDetails
+          ...guidedPreferences,
+          pieceDetails: guidedPreferences.pieceDetails
             ?.map((detail) => PIECE_DETAIL_LABELS[request.locale ?? "es"][detail])
             .filter(Boolean),
-        })}${request.guidedPreferences?.age !== undefined ? `\nEdad aproximada de la persona: ${request.guidedPreferences.age} años. Úsala como una pista flexible, no como una regla rígida.` : ""}`;
+        })}${sourceContext ? `\nContexto editorial: ${sourceContext}. Es contexto de la guía visitada, no una respuesta aportada por la persona usuaria.` : ""}${age !== undefined ? `\nEdad aproximada de la persona: ${age} años. Úsala como una pista flexible, no como una regla rígida.` : ""}`;
 
   const conversationText = request.conversation?.length
     ? request.conversation

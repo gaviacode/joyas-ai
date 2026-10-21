@@ -621,7 +621,7 @@ export default function JewelryChat({ locale = "es" }: { locale?: Locale }) {
       ...initialPreferences,
       jewelryType,
       occasion,
-      additionalDetails: advisorTopic || undefined,
+      sourceContext: advisorTopic || undefined,
     };
     setMode("guided");
     setPreferences(nextPreferences);

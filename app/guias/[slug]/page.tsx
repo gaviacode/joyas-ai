@@ -24,6 +24,7 @@ import {
   type ArticleData,
 } from "@/lib/site-content";
 import { applySpanishGuideUpgrade, improvedSpanishGuideSlugs } from "@/lib/spanish-guide-upgrades";
+import { spanishGuideAdvisorCtas } from "@/lib/guide-advisor-cta";
 
 const guidesWithEarlyAdvisorCta = new Set([
   "como-elegir-collar",
@@ -298,6 +299,7 @@ export default async function GuidePage({ params }: PageProps) {
       ]}
       languageLinks={getLanguageLinks("guias", article.slug)}
       showGuideAdvisorCta={guidesWithEarlyAdvisorCta.has(article.slug)}
+      guideAdvisorCtas={spanishGuideAdvisorCtas[article.slug]}
     />
   );
 }
