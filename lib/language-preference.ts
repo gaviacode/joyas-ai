@@ -10,7 +10,7 @@ export function isSupportedLocale(value: string | undefined): value is Locale {
 
 export function localePath(locale: Locale) {
   if (locale === "es") {
-    return "/es";
+    return "/";
   }
 
   if (locale === "pt-BR") {

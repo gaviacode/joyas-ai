@@ -2,7 +2,7 @@ import Link from "next/link";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import type { LanguageLink } from "@/components/LanguageSwitcher";
 import SiteHeader from "@/components/SiteHeader";
-import { getLocalizedIndexPath, getLocalizedInfoPath, localizeText, type Locale } from "@/lib/i18n";
+import { getLocaleHomePath, getLocalizedIndexPath, getLocalizedInfoPath, localizeText, type Locale } from "@/lib/i18n";
 import type { ArticleData, GuideCategory } from "@/lib/site-content";
 
 type GuideCategoryPageProps = {
@@ -22,7 +22,7 @@ export default function GuideCategoryPage({ category, guides, locale = "es", lan
       <section className="mx-auto max-w-6xl px-5 py-10 sm:px-8 sm:py-14 lg:px-10">
         <Breadcrumbs
           homeLabel={localizeText("Inicio", locale)}
-          homeHref={locale === "es" ? "/es" : locale === "pt-BR" ? "/pt-br" : "/en"}
+          homeHref={getLocaleHomePath(locale)}
           items={[
             { href: guidesHref, label: localizeText("Guías", locale) },
             { href: category.href, label: category.title },

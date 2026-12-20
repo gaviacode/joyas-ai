@@ -4,7 +4,7 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import type { LanguageLink } from "@/components/LanguageSwitcher";
 import SiteHeader from "@/components/SiteHeader";
 import { getHubContent, type HubKind } from "@/lib/hub-content";
-import { getLocalizedIndexPath, localizeText, type Locale } from "@/lib/i18n";
+import { getLocaleHomePath, getLocalizedIndexPath, localizeText, type Locale } from "@/lib/i18n";
 
 type HubPageProps = {
   kind: HubKind;
@@ -15,7 +15,7 @@ type HubPageProps = {
 export default function HubPage({ kind, locale = "es", languageLinks }: HubPageProps) {
   const content = getHubContent(kind, locale);
   const indexHref = getLocalizedIndexPath(kind, locale);
-  const homeHref = locale === "es" ? "/es" : locale === "pt-BR" ? "/pt-br" : "/en";
+  const homeHref = getLocaleHomePath(locale);
 
   return (
     <main className="min-h-screen bg-[#fffaf1] text-[#1f1a17]">

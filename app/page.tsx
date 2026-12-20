@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
+import HomeLanguageSuggestion from "@/components/HomeLanguageSuggestion";
 import AdvisorResetLink from "@/components/AdvisorResetLink";
 import JewelryChat from "@/components/JewelryChat";
 import ExternalGiftIdeasCta from "@/components/ExternalGiftIdeasCta";
@@ -9,14 +10,14 @@ import { getHomeMetadataAlternates, getLocalizedInfoPath, openGraphLocales } fro
 import { absoluteUrl, PUBLIC_CONTACT_EMAIL, SITE_NAME } from "@/lib/site-config";
 
 export const metadata: Metadata = {
-  title: "Joyas.ai | Encuentra la joya perfecta con inteligencia artificial",
+  title: "Joyas para regalar y recomendador con IA | Joyas.ai",
   description:
-    "Joyas.ai te ayuda a encontrar la joya perfecta según persona, ocasión, estilo y presupuesto con inteligencia artificial.",
+    "Descubre qué joya regalar: ideas de anillos, collares, pulseras y pendientes según la persona, la ocasión, el estilo y tu presupuesto.",
   alternates: getHomeMetadataAlternates("es"),
   openGraph: {
-    title: "Joyas.ai | Encuentra la joya perfecta con inteligencia artificial",
+    title: "Joyas para regalar y recomendador con IA | Joyas.ai",
     description:
-      "Joyas.ai te ayuda a encontrar la joya perfecta según persona, ocasión, estilo y presupuesto con inteligencia artificial.",
+      "Descubre qué joya regalar: ideas de anillos, collares, pulseras y pendientes según la persona, la ocasión, el estilo y tu presupuesto.",
     url: "/",
     siteName: "Joyas.ai",
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Joyas.ai - Tu joyero IA" }],
@@ -26,9 +27,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Joyas.ai | Encuentra la joya perfecta con inteligencia artificial",
+    title: "Joyas para regalar y recomendador con IA | Joyas.ai",
     description:
-      "Joyas.ai te ayuda a encontrar la joya perfecta según persona, ocasión, estilo y presupuesto con inteligencia artificial.",
+      "Descubre qué joya regalar: ideas de anillos, collares, pulseras y pendientes según la persona, la ocasión, el estilo y tu presupuesto.",
     images: ["/opengraph-image"],
   },
 };
@@ -52,6 +53,13 @@ const occasions = [
   { href: "/ocasiones/regalo-sorpresa", label: "Regalo sorpresa" },
 ];
 
+const giftGuides = [
+  { href: "/guias/como-elegir-una-joya-para-regalar", label: "Cómo elegir una joya para regalar", text: "Decide según estilo, materiales, ocasión y presupuesto." },
+  { href: "/guias/joyas-para-regalar-mujer", label: "Joyas para regalar a una mujer", text: "Ideas de piezas según su estilo y lo que suele llevar." },
+  { href: "/guias/joyas-para-regalar-novia", label: "Joyas para regalar a tu novia", text: "Encuentra una pieza personal sin depender de una talla de anillo." },
+  { href: "/guias/pulseras-para-regalar", label: "Pulseras para regalar", text: "Compara modelos, materiales y ajustes antes de elegir." },
+];
+
 const guideLinks = [
   { href: "/joyas/anillos/como-saber-talla-anillo", label: "Talla de anillo" },
   { href: "/guias/oro-14k-18k-24k", label: "Oro 14k, 18k y 24k" },
@@ -68,6 +76,7 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(buildHomeStructuredData()) }}
       />
       <SiteHeader />
+      <HomeLanguageSuggestion />
 
       <section className="mx-auto grid max-w-7xl gap-10 px-5 pb-0 pt-8 sm:px-8 md:pb-10 lg:grid-cols-[1fr_1.05fr] lg:items-center lg:px-10 lg:pb-14 lg:pt-10">
         <div>
@@ -104,6 +113,21 @@ export default function Home() {
         <div className="mt-6 grid gap-3 md:mt-8 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
           {categories.map((category) => (
             <CategoryCard key={category.href} {...category} />
+          ))}
+        </div>
+      </section>
+
+      <section aria-labelledby="gift-guides-heading" className="mx-auto max-w-7xl px-5 pb-2 pt-8 sm:px-8 md:py-12 lg:px-10">
+        <h2 id="gift-guides-heading" className="text-3xl font-semibold tracking-[-0.04em] md:text-4xl">Ideas de joyas para regalar</h2>
+        <p className="mt-3 max-w-3xl leading-7 text-[#63584c]">
+          Si buscas un detalle para alguien especial, empieza por estas guías y utiliza el recomendador para afinar tu elección.
+        </p>
+        <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {giftGuides.map((guide) => (
+            <Link key={guide.href} href={guide.href} className="rounded-2xl border border-[#ead8b3] bg-white p-4 shadow-sm transition hover:border-[#d7a63c] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b97a05]">
+              <h3 className="font-semibold text-[#7a540f]">{guide.label}</h3>
+              <p className="mt-2 text-sm leading-6 text-[#63584c]">{guide.text}</p>
+            </Link>
           ))}
         </div>
       </section>

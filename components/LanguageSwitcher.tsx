@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { Locale } from "@/lib/i18n";
-import { LANGUAGE_COOKIE_MAX_AGE, LANGUAGE_COOKIE_NAME } from "@/lib/language-preference";
+import { LANGUAGE_COOKIE_MAX_AGE, LANGUAGE_COOKIE_NAME, localePath } from "@/lib/language-preference";
 
 export type LanguageLink = {
   locale: Locale;
@@ -12,9 +12,9 @@ export type LanguageLink = {
 };
 
 const defaultLinks: LanguageLink[] = [
-  { locale: "es", href: "/es", label: "ES" },
-  { locale: "pt-BR", href: "/pt-br", label: "PT-BR" },
-  { locale: "en", href: "/en", label: "EN" },
+  { locale: "es", href: localePath("es"), label: "ES" },
+  { locale: "pt-BR", href: localePath("pt-BR"), label: "PT-BR" },
+  { locale: "en", href: localePath("en"), label: "EN" },
 ];
 
 export default function LanguageSwitcher({

@@ -3,6 +3,7 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   async redirects() {
     return [
+      { source: "/es", destination: "/", permanent: true },
       { source: "/pt-br/joalheiro-ia", destination: "/pt-br/recomendador-de-joias", permanent: true },
       { source: "/en/ai-jewelry-advisor", destination: "/en/ai-jewelry-recommender", permanent: true },
       { source: "/joyas/regalos", destination: "/guias", permanent: true },
