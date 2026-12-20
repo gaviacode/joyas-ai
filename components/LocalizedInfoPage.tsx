@@ -3,7 +3,7 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import JewelryRecommenderLanding from "@/components/JewelryRecommenderLanding";
 import type { LanguageLink } from "@/components/LanguageSwitcher";
 import SiteHeader from "@/components/SiteHeader";
-import type { Locale } from "@/lib/i18n";
+import { getLocaleHomePath, type Locale } from "@/lib/i18n";
 import type { LocalizedInfoPage } from "@/lib/info-pages";
 
 type LocalizedInfoPageProps = {
@@ -25,7 +25,7 @@ export default function LocalizedInfoPage({
     return <JewelryRecommenderLanding locale={locale} href={href} languageLinks={languageLinks} />;
   }
 
-  const homeHref = locale === "es" ? "/es" : locale === "pt-BR" ? "/pt-br" : "/en";
+  const homeHref = getLocaleHomePath(locale);
   const homeLabel = locale === "pt-BR" ? "Início" : locale === "en" ? "Home" : "Inicio";
   const isCompactLegalNotice = compact && page.kind === "aviso-legal";
 

@@ -10,7 +10,7 @@ import { getAmazonShoppingInsertIndex } from "@/lib/affiliate/guide-recommendati
 import { editorialDetails, getOpenGraphImagePath } from "@/lib/editorial";
 import type { ArticleData, LinkItem, RichParagraph } from "@/lib/site-content";
 import { absoluteUrl, PUBLIC_CONTACT_EMAIL, SITE_NAME } from "@/lib/site-config";
-import { localizeHref, localizeText, type Locale } from "@/lib/i18n";
+import { getLocaleHomePath, localizeHref, localizeText, type Locale } from "@/lib/i18n";
 import type { AdvisorContext } from "@/lib/advisor";
 import type { GuideAdvisorCtas } from "@/lib/guide-advisor-cta";
 
@@ -68,7 +68,7 @@ export default function ArticlePage({ article, parent, breadcrumbItems, language
       <article className="mx-auto max-w-5xl px-5 py-10 sm:px-8 sm:py-14 lg:px-10">
         <Breadcrumbs
           homeLabel={localizeText("Inicio", locale)}
-          homeHref={locale === "es" ? "/es" : locale === "pt-BR" ? "/pt-br" : "/en"}
+          homeHref={getLocaleHomePath(locale)}
           items={breadcrumbs}
         />
 

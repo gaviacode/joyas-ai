@@ -30,9 +30,20 @@ for (const [locale, path] of Object.entries(silverGuides)) {
   });
 }
 
+const homeAlternates = { es: "/", "pt-br": "/pt-br", en: "/en", "x-default": "/" };
+for (const [locale, path] of Object.entries({ es: "/", "pt-br": "/pt-br", en: "/en" })) {
+  await assertPageMetadata(`Home (${locale})`, path, { canonical: path, alternates: homeAlternates });
+}
+
 await assertRelatedLinks();
-await assertStatus("root redirects for a Spanish visitor", "/", 307, { "accept-language": "es-ES,es;q=0.9" }, "/es");
+await assertStatus("root stays Spanish for Spanish visitors", "/", 200, { "accept-language": "es-ES,es;q=0.9" });
+await assertStatus("root has a stable URL for English visitors", "/", 200, { "accept-language": "en-US,en;q=0.9" });
+await assertStatus("root has a stable URL for Portuguese preferences", "/", 200, { cookie: "joyas_locale=pt-BR" });
+await assertStatus("root stays crawlable for Googlebot", "/", 200, { "user-agent": "Googlebot" });
 await assertStatus("root stays crawlable for OAI-SearchBot", "/", 200, { "user-agent": "OAI-SearchBot" });
+await assertStatus("old Spanish home permanently redirects to canonical", "/es", 308, {}, "/");
+await assertStatus("old Spanish home preserves campaign parameters", "/es?utm_source=example", 308, { cookie: "joyas_locale=en" }, "/?utm_source=example");
+await assertGiftGuides();
 await assertStatus(
   "localized English guide stays directly accessible to OAI-SearchBot",
   silverGuides.en,
@@ -105,14 +116,36 @@ async function assertRelatedLinks() {
 
 async function assertStatus(name, path, expectedStatus, headers = {}, expectedLocation) {
   const response = await fetchPage(path, headers);
+  const location = response.headers.get("location");
+  const redirectUrl = location ? new URL(location, baseUrl) : null;
+  const normalizedLocation = redirectUrl ? redirectUrl.pathname + redirectUrl.search : null;
   report(name, [
     ...(response.status !== expectedStatus
       ? ["expected HTTP " + expectedStatus + ", received " + response.status]
       : []),
-    ...(expectedLocation && response.headers.get("location") !== expectedLocation
+    ...(expectedLocation && normalizedLocation !== expectedLocation
       ? ["expected redirect to " + expectedLocation + ", received " + (response.headers.get("location") ?? "none")]
       : []),
   ]);
+}
+
+async function assertGiftGuides() {
+  const response = await fetchPage("/");
+  const document = parseHtml(await response.text());
+  const links = document.anchors.map((anchor) => anchor.attributes.href).filter(Boolean).map(absoluteUrl);
+  const guidePaths = [
+    "/guias/como-elegir-una-joya-para-regalar",
+    "/guias/joyas-para-regalar-mujer",
+    "/guias/joyas-para-regalar-novia",
+    "/guias/pulseras-para-regalar",
+  ];
+  report("Spanish home links directly to the purchase guides", [
+    ...guidePaths.filter((path) => !links.includes(absoluteUrl(path))).map((path) => "missing link to " + path),
+    ...(links.includes(absoluteUrl("/es")) ? ["unexpected link to the legacy home /es"] : []),
+  ]);
+  for (const path of guidePaths) {
+    await assertStatus(`Buying guide ${path}`, path, 200);
+  }
 }
 
 async function assertSitemap() {
@@ -120,6 +153,21 @@ async function assertSitemap() {
   const sitemap = await response.text();
   const spanishOnlyEntry = getSitemapEntry(sitemap, absoluteUrl(spanishOnlyGuide));
   const translatedEntry = getSitemapEntry(sitemap, absoluteUrl(silverGuides.es));
+  const homePaths = ["/", "/en", "/pt-br"];
+  report("sitemap canonical home URLs", [
+    ...(response.status !== 200 ? ["expected HTTP 200, received " + response.status] : []),
+    ...homePaths.filter((path) => !getSitemapEntry(sitemap, absoluteUrl(path))).map((path) => "missing home " + path),
+    ...(getSitemapEntry(sitemap, absoluteUrl("/es")) ? ["duplicate Spanish home /es"] : []),
+  ]);
+  for (const path of homePaths) {
+    const entry = getSitemapEntry(sitemap, absoluteUrl(path));
+    const alternates = Object.fromEntries([...entry.matchAll(/<xhtml:link\b[^>]*>/gi)].map(([tag]) => {
+      const attributes = parseAttributes(tag);
+      return [attributes.hreflang.toLowerCase(), absoluteUrl(attributes.href)];
+    }));
+    const expected = Object.fromEntries(Object.entries(homeAlternates).map(([locale, href]) => [locale, absoluteUrl(href)]));
+    report(`sitemap home alternates (${path})`, compareAlternates(alternates, expected));
+  }
 
   report("sitemap Spanish-only guide", [
     ...(response.status !== 200 ? ["expected HTTP 200, received " + response.status] : []),
@@ -198,10 +246,12 @@ function compareAlternates(actual, expected) {
 }
 
 function getSitemapEntry(sitemap, url) {
-  const location = "<loc>" + url + "</loc>";
-  const start = sitemap.indexOf(location);
-  const end = sitemap.indexOf("</url>", start);
-  return start === -1 || end === -1 ? "" : sitemap.slice(sitemap.lastIndexOf("<url>", start), end + 6);
+  return [...sitemap.matchAll(/<url>[\s\S]*?<\/url>/g)]
+    .map(([entry]) => entry)
+    .find((entry) => {
+      const loc = entry.match(/<loc>(.*?)<\/loc>/)?.[1];
+      return loc && absoluteUrl(loc) === url;
+    }) ?? "";
 }
 
 function absoluteUrl(path) {

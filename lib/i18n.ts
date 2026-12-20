@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { localePath } from "@/lib/language-preference";
 import { EDITORIAL_REVIEW_DATE, getOpenGraphImagePath } from "@/lib/editorial";
 import {
   findArticle,
@@ -793,19 +794,7 @@ export function getLocalizedSection(kind: ContentKind, locale: Locale) {
 }
 
 export function getLocaleHomePath(locale: Locale) {
-  if (locale === "es") {
-    return "/es";
-  }
-
-  if (locale === "pt-BR") {
-    return "/pt-br";
-  }
-
-  if (locale === "en") {
-    return "/en";
-  }
-
-  return "/en";
+  return localePath(locale);
 }
 
 export function getLocalizedInfoPath(kind: InfoPageKind, locale: Locale) {
@@ -950,11 +939,7 @@ export function getMetadataAlternates(kind: ContentKind, esSlug: string, locale:
 }
 
 export function getHomeMetadataAlternates(locale: Locale) {
-  const languages = getHomeAlternates();
-  return {
-    ...buildMetadataAlternates(languages, locale),
-    canonical: locale === "es" ? "/" : languages[locale],
-  };
+  return buildMetadataAlternates(getHomeAlternates(), locale);
 }
 
 export function getIndexMetadataAlternates(kind: ContentKind, locale: Locale) {
